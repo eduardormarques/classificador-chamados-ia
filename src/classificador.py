@@ -1,9 +1,8 @@
-"""Classificador simples de chamados de suporte.
+"""Sugere a categoria de um chamado a partir da descrição.
 
-Projeto de estudo de IA/ML de Eduardo Rodrigues Marques.
-Prevê a categoria de um chamado a partir da descrição, usando
-palavras-chave ponderadas por categoria — uma versão didática e
-transparente dos conceitos de classificação de texto.
+Primeira versão, propositalmente simples: palavras-chave por
+categoria, texto normalizado e um percentual de confiança.
+Quando nada bate, responde que não classificou em vez de chutar.
 """
 import unicodedata
 

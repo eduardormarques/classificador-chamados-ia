@@ -1,56 +1,38 @@
-# Classificador de Chamados (IA / Machine Learning)
+# Classificador de chamados
 
-> Projeto de estudo de [Eduardo Rodrigues Marques](https://github.com/eduardormarques), em transição do suporte técnico para o desenvolvimento de software.
+Você escreve a descrição de um chamado do jeito que o usuário escreveria, tipo "esqueci minha senha e o login está bloqueado", e o programa sugere a categoria: Rede, Acesso, Hardware ou Software, junto com um percentual de confiança.
 
-## O que faz
-Recebe a **descrição de um chamado de suporte** em texto livre e prevê a categoria dele — **Rede, Acesso, Hardware ou Software** — com um percentual de confiança.
+Fiz isso depois de terminar minha formação em IA e Machine Learning. Queria aplicar classificação de texto em alguma coisa concreta, mas sem esconder o funcionamento atrás de uma biblioteca que eu ainda não domino. Então a primeira versão é transparente de propósito: cada categoria tem uma lista de palavras-chave, o texto é normalizado (minúsculas e sem acento) e a categoria com mais pontos ganha.
 
-Exemplo:
+Um detalhe que faço questão de manter: se nenhuma palavra conhecida aparece, a resposta é "Não classificado", com 0% de confiança. Prefiro o programa admitir que não sabe do que chutar uma categoria e mandar o chamado para a fila errada.
+
+## Exemplo
+
 ```
 'Estou sem acesso à rede e a VPN não conecta' -> Rede (100% de confiança)
 'Esqueci minha senha e o login está bloqueado' -> Acesso (100% de confiança)
 ```
 
-Quando nenhuma palavra-chave é reconhecida, o classificador responde **"Não classificado"** em vez de chutar uma categoria — comportamento importante em sistemas reais de triagem.
+## Rodando e testando
 
-## Por que criei
-Na minha rotina de suporte N2, a categorização correta do chamado define para qual fila ele vai. Depois da Formação Completa em Inteligência Artificial e Machine Learning, quis aplicar os conceitos de classificação de texto num problema que conheço de verdade, de forma transparente e explicável.
-
-## Tecnologias
-- Python 3 (somente biblioteca padrão)
-- Normalização de texto (minúsculas, remoção de acentos) com `unicodedata`
-- Testes automatizados com `unittest`
-
-## Como executar
 ```bash
 python3 src/classificador.py
-```
-
-## Como testar
-```bash
 python3 -m unittest discover -s tests -v
 ```
-São 10 testes cobrindo as quatro categorias, texto vazio, ausência de palavras-chave e limites da confiança.
 
-## Estrutura de pastas
+Só biblioteca padrão do Python. Os 10 testes cobrem as quatro categorias, texto vazio, descrição sem palavra-chave e os limites do percentual de confiança.
+
+## Estrutura
+
 ```
-classificador-chamados-ia/
-├── src/
-│   └── classificador.py      # normalização, pontuação e classificação
-├── tests/
-│   └── test_classificador.py # testes automatizados
-└── README.md
+src/classificador.py        normalização, pontuação e decisão
+tests/test_classificador.py
 ```
 
-## O que aprendi
-Conceitos de classificação de texto, pré-processamento, pontuação ponderada por categoria e avaliação de confiança da previsão.
+## Para onde quero levar
 
-## Próximos passos
-- Treinar um modelo real com scikit-learn usando chamados rotulados.
-- Medir acurácia com conjunto de teste separado.
+O próximo passo é treinar um modelo de verdade com scikit-learn usando chamados rotulados e medir a acurácia num conjunto separado. A versão atual serve como base de comparação: se o modelo não bater o método das palavras-chave, ele não vale a complexidade.
 
-## Autor
-**Eduardo Rodrigues Marques** — Brasília, DF ·
-[GitHub](https://github.com/eduardormarques) ·
-[LinkedIn](https://www.linkedin.com/in/eduardo-rodrigues-921935234) ·
-eduardowork022381@gmail.com
+---
+
+Eduardo Rodrigues Marques. Portfólio: [eduardormarques.github.io](https://eduardormarques.github.io/) · E-mail: eduardowork022381@gmail.com
