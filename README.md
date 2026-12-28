@@ -2,7 +2,7 @@
 
 Você escreve a descrição de um chamado do jeito que o usuário escreveria, tipo "esqueci minha senha e o login está bloqueado", e o programa sugere a categoria: Rede, Acesso, Hardware ou Software, junto com um percentual de confiança.
 
-Fiz isso depois de terminar minha formação em IA e Machine Learning. Queria aplicar classificação de texto em alguma coisa concreta, mas sem esconder o funcionamento atrás de uma biblioteca que eu ainda não domino. Então a primeira versão é transparente de propósito: cada categoria tem uma lista de palavras-chave, o texto é normalizado (minúsculas e sem acento) e a categoria com mais pontos ganha.
+Fiz isso depois de fazer cursos de IA e Machine Learning na Udemy. Queria aplicar classificação de texto em alguma coisa concreta, mas sem esconder o funcionamento atrás de uma biblioteca que eu ainda não domino. Então a primeira versão é transparente de propósito: cada categoria tem uma lista de palavras-chave, o texto é normalizado (minúsculas e sem acento) e a categoria com mais pontos ganha.
 
 Um detalhe que faço questão de manter: se nenhuma palavra conhecida aparece, a resposta é "Não classificado", com 0% de confiança. Prefiro o programa admitir que não sabe do que chutar uma categoria e mandar o chamado para a fila errada.
 
